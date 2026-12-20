@@ -4,6 +4,10 @@ pre-commit:
   commands:
     whitespace:
       run: git diff --cached --check
+    secrets:
+      run: |
+        command -v gitleaks >/dev/null 2>&1 || { echo 'Install Gitleaks 8.19 or later to scan staged changes.' >&2; exit 1; }
+        gitleaks git --staged --redact --no-banner
 
 pre-push:
   commands:
